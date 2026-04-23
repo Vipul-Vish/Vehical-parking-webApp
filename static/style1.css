@@ -1,0 +1,27 @@
+    body {
+      background-color:powderblue !important;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height:600px;
+      
+     }
+    .login_box {
+      background-color: whitesmoke;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    input {
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+    } 

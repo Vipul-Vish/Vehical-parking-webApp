@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>User Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style3.css">
+</head>
+<body>
+        <div id="canvas">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Welcome {{this_user.fullname}}</a>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                 <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="#">Summary</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="/">Logout</a>
+                                </li>
+       
+                            </ul>
+                            
+                        </div>
+                </div>
+            </nav>
+            <div id="content">
+                <h3 class="headings">Recent parking History</h3>
+                <div class="table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                
+                                <th scope="col"> Spot ID</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Vehical No</th>
+                                <th scope="col">Time stamp</th>
+                                <th scope="col" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in reservations %}
+                            <tr>
+                                <th scope="row">{{i.spot_id}}</th>
+                                <td>{{ i.spot.address }}</b></td>
+                                <td>{{i. user_vehical_no }}</td>
+                                <td>{{i.parking_timestamp}}</td>
+
+                                <td  class="d-flex justify-content-center">
+                                    <a href="/release_spot/{{i.id}}" class="btn btn-info">Release</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                     </table>
+                </div>
+                <br>
+                <div class="text-center">
+                    <br>
+                    <a class="btn btn-primary" href="/request_spot/{{ this_user.id }}">Find Spot</a>
+                </div>
+            </div>
+        </div>    
+</body>
+</html>
+      

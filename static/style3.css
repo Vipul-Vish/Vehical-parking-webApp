@@ -1,0 +1,31 @@
+
+body {
+  background-color: powderblue;
+  padding: 100px;
+
+}
+
+#canvas {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  background-color:whitesmoke;
+  border-radius: 8px;
+  height:auto;
+}
+
+.navbar {
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+
+.headings {
+  font-size: 25px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.table td {
+  vertical-align: middle;
+}

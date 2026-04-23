@@ -1,0 +1,22 @@
+body{
+    background-color: powderblue !important;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height: 750px;
+}
+.register-box{
+    background-color: whitesmoke;
+    padding: 50px;
+    border-radius: 20px;
+    height: auto;
+    width:550px;
+}     
+label{
+    font-weight: bold;
+    margin-top: 10px;
+}
+button {
+      width: 30%;
+    }
+     

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style3.css">
+</head>
+<body>
+    <div id="main">
+        <div id="canvas">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Welcome {{this_user.fullname}}</a>
+   
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="summary.html">Summary</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="/user">User</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="/login">Logout</a>
+                                </li>
+                            </ul>
+                        </div>
+                </div>
+            </nav>
+            <div>
+                <div id="content">
+                    {% for lot in lots %}
+                    <div class="lot-group mb-4 p-3 border rounded">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="headings">{{ lot.lot_id }}</h3>
+                            <div>
+                                <a href="/edit_lots/{{ lot.lot_id }}" class="btn btn-warning ">Edit</a>
+                                <a href="/delete_lot/{{ lot.lot_id }}" class="btn btn-danger ">Delete</a>
+                            </div>
+                        </div>
+
+                        <table class="table mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Spot ID</th>
+                                    <th>Status</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for spot in lot.spots %}
+                                <tr>
+                                    <td>{{ spot.id }}</td>
+                                    <td>{{ spot.status }}</td>
+                                    <td class="text-center">
+                                        <a href="/spot_detail/{{lot.lot_id}}/{{spot.id}}" class="btn btn-info btn-sm">View</a></td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% endfor %}
+                <div class="text-center">
+            <a href="/new_lot" class="btn btn-primary">New Lot</a>
+        </div>
+                </div>
+            </div>
+        </div>                
+                
+    </div>
+</div>
+</div>
+    
+</body>
+</html>
+
+

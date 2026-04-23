@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Booking parking spot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="register-box">
+            <h1 style="text-align: center;">Book Parking Spot</h1>
+            <br>
+        <form action="/confirm_booking", method="post">
+            <div class="mb-3">
+                <label for="spot_id" class="form-label">Spot ID</label>
+                <input type="text" id="spot_id" class="form-control" name="spot_id" value="{{spot_id}}" readonly>
+            </div>
+
+            <div class="mb-3">
+            <label for="lot_id" class="form-label">Lot ID</label>
+            <input type="text" id="lot_id" class="form-control" name="lot_id" value="{{lot_id}}" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label for="user_id" class="form-label">User ID</label>
+                <input type="text" id="user_id" class="form-control" name="user_id" value="{{user_id}}" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label for="vehicleno" class="form-label">Vehicle No</label>
+                <input type="text" id="vehicaleno" name="vehicleno" class="form-control" required>
+            </div>
+            <br>
+            <br>
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary">Book</button>
+                <a type="button" class="btn btn-danger" href="/request_spot/{{user_id }}">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+</body>
+</html>
